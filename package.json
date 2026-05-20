@@ -1,0 +1,20 @@
+{
+  "name": "signal-terminal",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Embeddable AI-native React terminal for structured inline output, host data objects, and LLM workflows.",
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace apps/desktop",
+    "build": "npm run build --workspace apps/desktop",
+    "preview": "npm run preview --workspace apps/desktop",
+    "check:tauri-prereqs": "powershell -ExecutionPolicy Bypass -File ./scripts/check-tauri-prereqs.ps1",
+    "dev:tauri": "npm run dev:tauri --workspace apps/desktop",
+    "build:tauri": "npm run build:tauri --workspace apps/desktop"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

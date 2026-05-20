@@ -1,0 +1,68 @@
+{
+  "name": "@signal-terminal/react",
+  "private": false,
+  "version": "0.1.0",
+  "description": "Embeddable AI-native React terminal for structured inline output, host data objects, and LLM-driven workflows.",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "sideEffects": [
+    "./dist/styles.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./styles.css": "./dist/styles.css"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "package.json"
+  ],
+  "scripts": {
+    "dev": "npm exec -- vite --host 127.0.0.1",
+    "dev:tauri": "npm exec -- tauri dev",
+    "build": "npm run build:lib && npm run build:types && npm run build:styles",
+    "build:types": "npm exec -- tsc -p tsconfig.build.json",
+    "build:lib": "npm exec -- vite build --config vite.lib.config.ts",
+    "build:styles": "node scripts/copy-styles.mjs",
+    "build:tauri": "npm exec -- tauri build",
+    "preview": "npm exec -- vite preview --host 127.0.0.1",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "terminal",
+    "react",
+    "llm",
+    "data-visualization",
+    "ai",
+    "charts"
+  ],
+  "license": "MIT",
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "peerDependencies": {
+    "react": ">=18",
+    "react-dom": ">=18"
+  },
+  "dependencies": {
+    "lucide-react": "latest"
+  },
+  "devDependencies": {
+    "@types/react": "latest",
+    "@types/react-dom": "latest",
+    "@tauri-apps/api": "latest",
+    "@tauri-apps/cli": "latest",
+    "@vitejs/plugin-react": "latest",
+    "typescript": "latest",
+    "vite": "latest",
+    "react": "latest",
+    "react-dom": "latest"
+  }
+}
